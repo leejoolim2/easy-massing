@@ -1,0 +1,23 @@
+<h3>Easy Massing help</h3>
+<h4>Set up tab</h4>
+<ol><li><b>Site.</b> The extent of a layer, the map view, or a box you draw. The result is a rectangle.</li>
+<li><b>Ground heights.</b> Add contours. Spot heights or a coastline (one value, 0 m) improve level areas. Or use a DEM you have.</li>
+<li><b>Existing buildings.</b> The height field is used first, then floors × one floor, then the assumed height.</li>
+<li>Press <b>Create 3D</b>. Press it again after changing the site, the contours or the existing buildings. The buildings you drew stay.</li></ol>
+<h4>Design tab: draw and change new buildings</h4>
+<ul><li><b>Rectangle</b>: click both ends of one side, then the depth. <b>Polygon</b>: click the corners, right-click to finish. You can draw before there is a 3D view.</li>
+<li><b>Select and adjust</b>: click a building to select it. Drag its inside to move it, a side to push or pull that side, a corner square to reshape it, the round dot to rotate it. Moves and pushes go in steps of 0.5 m, turns in steps of 1°. With Shift a move stays horizontal or vertical and a turn goes in steps of 15°. Drag an empty place to move the map.</li>
+<li>Delete removes, Ctrl+Z undoes, Ctrl+Y redoes, Esc cancels.</li>
+<li><b>Starts at, automatic</b>: a building over a larger new one starts at its roof, otherwise on the ground. Change the floors of a podium and the tower follows up or down. Moving the podium does not move the tower.</li>
+<li>Choose a <b>lot</b> to see coverage and floor area ratio. In a layer with several parcels, select the ones that make the lot.</li>
+<li>A building that is not completely inside the site is not in the 3D view. The map shows it with a red dashed line.</li></ul>
+<h4>Saving, and the QGIS editing tools</h4>
+<ul><li>The new buildings are the map layer <i>New buildings (design)</i>. It is saved at once in <i>projectname_easy_massing.gpkg</i> next to the project, and is there again when you reopen the project. Until the project is saved, it is in a temporary folder.</li>
+<li>You may edit this layer with the QGIS tools. Shapes, name, floors, storey_m and above_m (empty means automatic) are followed in the list and in 3D. While you edit, this window cannot change the buildings.</li>
+<li><i>New buildings 3D (automatic)</i> is a copy for the 3D view. There is no need to edit it.</li></ul>
+<h4>3D view</h4><p>Drag with the left button to move, with the middle button (or Shift + left) to turn, use the wheel to zoom. Buildings are changed on the map, not in the 3D view. <b>Save image</b> saves the current view as a picture of 3840 × 2160.</p>
+<h4>Map of existing buildings</h4><p>The layer <i>Existing buildings by height</i> on the map: the higher, the darker. In 3D they are white.</p>
+<h4>Before you rely on it</h4>
+<ul><li>Floor area is footprint × floors. No building rule is checked.</li><li>Shadows are for the picture and are not a sunlight study.</li><li>Buildings are boxes with flat tops. Roof shapes, trees and retaining walls are missing.</li>
+<li>A building stands on the lowest ground under it, so on a slope its back is in the ground.</li><li>Between contours there is no information. A town that comes out flat may not be flat.</li></ul>
+<p>Result folder: dem.tif, relief.tif, numbers.csv, layers folder</p>

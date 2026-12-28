@@ -1,0 +1,21 @@
+[general]
+name=Easy Massing
+qgisMinimumVersion=4.0
+qgisMaximumVersion=4.99
+supportsQt6=yes
+description=Massing studies in 3D: grey ground from contours or a DEM, white existing buildings, and the new buildings you draw.
+version=0.2.0
+author=Joolim Lee
+email=joolim.works@gmail.com
+about=Choose a site, contours (or a DEM) and a building layer with heights or floor counts. Easy Massing opens a 3D view that looks like a site model: grey ground, white, slightly see-through existing buildings. Draw new buildings on the map or take them from a layer, move, push, reshape and rotate them there, change their floors, and the view follows. It reports footprint, floor area, coverage and floor area ratio, and saves a 4K picture.
+homepage=https://github.com/leejoolim2/easy-massing#readme
+tracker=https://github.com/leejoolim2/easy-massing/issues
+repository=https://github.com/leejoolim2/easy-massing
+license=GPL-2.0-or-later
+tags=3d,massing,buildings,terrain,contour,urban design,urban planning,architecture
+category=Plugins
+icon=icon.svg
+experimental=True
+deprecated=False
+changelog=0.2.0: new buildings are a map layer from the first shape on; select, move, push, turn and copy them on the map, with undo; edits made with the QGIS tools are followed in the table and in 3D.
+ 0.1.0: first test version.
