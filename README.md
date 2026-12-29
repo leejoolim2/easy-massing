@@ -2,7 +2,7 @@
 
 A QGIS plugin for massing studies. It turns contours and existing building footprints into a quiet gray 3D model, and lets you try new buildings in it. English and Korean. GPL-2.0-or-later.
 
-Status: 0.2.1, test version. Tested on Windows with QGIS 4.0.3 and 4.4.0. No extra packages, no internet.
+Status: 1.0.0. Tested only on one Windows 11 computer (16 GB memory, integrated graphics) with QGIS 4.0.3 and 4.4.0; not tested on macOS or Linux. No extra packages, no internet.
 
 ![A massing study in an invented town](docs/images/sample_3d.png)
 
@@ -35,4 +35,4 @@ Qgis2threejs also shows a DEM and building heights in 3D and exports them for th
 Written with Claude (Anthropic), an AI coding assistant, under the direction of Joolim Lee, who defined the requirements.
 
 ## Tests
-Run tests/test_masses.py with the Python that ships with QGIS 4.4.
+Run tests/test_masses.py with the Python that ships with QGIS (4.0 or later).

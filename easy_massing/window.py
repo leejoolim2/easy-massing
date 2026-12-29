@@ -1213,7 +1213,11 @@ class MassingWindow(QDialog):
             self._remove(old)
         for g in QgsProject.instance().layerTreeRoot().findGroups():      # a result that came with a reopened project
             if g.customProperty("easy_massing/result") and g is not self.study["group"] and g.name() != self.study["group"].name():
-                QgsProject.instance().removeMapLayers([n.layerId() for n in g.findLayers()])
+                ids = [n.layerId() for n in g.findLayers()]
+                for c in self.views(set(ids)):          # a view must let go of a layer before it is removed, or QGIS closes
+                    if c is not self.canvas:
+                        scene.empty(c.mapSettings())
+                QgsProject.instance().removeMapLayers(ids)
                 g.parent().removeChildNode(g)
         self.btn_image.setEnabled(True)
         self.show_design()
@@ -1318,8 +1322,22 @@ class MassingWindow(QDialog):
     def canvas_alive(self):
         return self.canvas is not None and not sip.isdeleted(self.canvas)
 
+    def views(self, ids):
+        """Open 3D views that show any of these layers. QGIS opens the views of a project again together with the project."""
+        out = []
+        for c in self.iface.mapCanvases3D():
+            s = c.mapSettings()
+            ground = s.terrainSettings() if s is not None else None
+            dem = ground.layer() if hasattr(ground, "layer") else None
+            if s is not None and any(x.id() in ids for x in s.layers() + ([dem] if dem else [])):
+                out.append(c)
+        return out
+
     def open_view(self, new=False):
         s, P = self.study, QgsProject.instance()
+        if not self.canvas_alive():         # go on with the view that came with a reopened project
+            old = {n.layerId() for g in P.layerTreeRoot().findGroups() if g.customProperty("easy_massing/result") for n in g.findLayers()}
+            self.canvas = next(iter(self.views(old)), None)
         made = not self.canvas_alive()
         if made:
             self.canvas = self.iface.createNewMapCanvas3D("Easy Massing 3D")

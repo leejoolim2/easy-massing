@@ -14,6 +14,10 @@ from qgis.core import *
 
 gdal.UseExceptions(); ogr.UseExceptions(); osr.UseExceptions()      # as in QGIS itself
 app = QgsApplication([], True); app.initQgis(); app.processingRegistry().addProvider(QgsNativeAlgorithms()); Qgs3D.initialize()
+if app.processingRegistry().algorithmById("native:tininterpolation") is None:       # QGIS 4.0 has only the older qgis: tool
+    sys.path.append(os.path.join(app.pkgDataPath(), "python", "plugins"))
+    from processing.core.Processing import Processing
+    Processing.initialize()
 from easy_massing import draw, engine as e, masses as m, scene
 
 bad = 0

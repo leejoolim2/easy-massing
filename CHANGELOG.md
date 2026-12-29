@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 (2026-12-30)
+
+First stable release.
+
+- QGIS could close when Create 3D was pressed in a project that was saved with a 3D view and opened again. The old view now lets go of its layers first, and is used again instead of opening a second one.
+
 ## 0.2.1 (2026-12-29)
 
 - The 3D view and the saved image no longer stay empty when the project has very large layers
