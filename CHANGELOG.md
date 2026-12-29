@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-29)
+
+- The 3D view and the saved image no longer stay empty when the project has very large layers
+- The first building drawn after Create 3D gets its height in the 3D view at once
+
 ## 0.2.0 (2026-12-28)
 
 First public test version.

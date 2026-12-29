@@ -2,7 +2,7 @@
 
 A QGIS plugin for massing studies. It turns contours and existing building footprints into a quiet gray 3D model, and lets you try new buildings in it. English and Korean. GPL-2.0-or-later.
 
-Status: 0.2.0, test version. Tested on Windows with QGIS 4.0.3 and 4.4.0. No extra packages, no internet.
+Status: 0.2.1, test version. Tested on Windows with QGIS 4.0.3 and 4.4.0. No extra packages, no internet.
 
 ![A massing study in an invented town](docs/images/sample_3d.png)
 

@@ -1268,7 +1268,11 @@ class MassingWindow(QDialog):
                 s["azimuth"] = look["azimuth"]
                 s["layers"]["relief"].dataProvider().reloadData()
                 s["layers"]["relief"].triggerRepaint()
+            before = s.get("shown", False)
             fewer = self.update_design()
+            s["shown"] = bool(s["design"])
+            if s["shown"] and not before:       # a layer that was empty enters an open 3D view only when the view is set up again
+                self.last_look = None
             if look == self.last_look:      # only buildings changed: leave the ground and the light alone
                 scene.restyle(s["layers"], look, ("new_buildings", "floor_lines") + (("existing",) if fewer else ()))
             else:
@@ -1356,7 +1360,7 @@ class MassingWindow(QDialog):
                 center = box.center()
             else:
                 center, level, close = s["site"].center(), s["stats"]["ground_min"], 1.0
-            self.canvas.cameraController().setCameraPose(scene.pose(s["site"], center, level, key, close))
+            self.canvas.cameraController().setCameraPose(scene.pose(s["site"], center, level, key, close, self.canvas.mapSettings().origin()))
         except Exception as x:
             self.fail(x)
 

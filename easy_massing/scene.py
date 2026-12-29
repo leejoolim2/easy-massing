@@ -246,10 +246,13 @@ def empty(s):
     s.setTerrainSettings(QgsFlatTerrainSettings())
 
 
-def pose(site, center, ground_level, view="SE", close=1.0):
-    """Camera looking at a point of the map. view: a corner of VIEWS, or "top"."""
+def pose(site, center, ground_level, view="SE", close=1.0, origin=None):
+    """Camera looking at a point of the map. view: a corner of VIEWS, or "top".
+
+    origin: the present origin of the 3D view. QGIS moves it while the camera travels, far when the project is large."""
+    o = QgsVector3D(site.center().x(), site.center().y(), 0) if origin is None else origin
     p = QgsCameraPose()
-    p.setCenterPoint(QgsVector3D(center.x() - site.center().x(), center.y() - site.center().y(), ground_level))
+    p.setCenterPoint(QgsVector3D(center.x() - o.x(), center.y() - o.y(), ground_level - o.z()))
     p.setDistanceFromCenterPoint(close * 2.3 * max(site.width(), site.height()))
     p.setPitchAngle(0.0 if view == "top" else 56.0)
     p.setHeadingAngle(0.0 if view == "top" else VIEWS[view])
